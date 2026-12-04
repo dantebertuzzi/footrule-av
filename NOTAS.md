@@ -124,3 +124,15 @@ permutações que evitam um padrão de tamanho 3", com 132 como caso conhecido r
 - **[CONJECTURA, 39 dígitos] E[F²] = 13/192 − 1/(9π)** (`docs/lei_132.md` §5): recorrência adivinhada
   para ΣX² (ordem 5, grau 4; n ≤ 200), extensão até 20000, ajuste com logs, PSLQ (resíduo 6e−40).
   No paper como Conjectura; problema aberto: prová-la (pontes de Bessel-3) e achar a lei de F.
+
+## 2026-12-04: E[F²] PROVADO
+
+- **[PROVADO] E[F²] = 13/192 − 1/(9π)** (`docs/lei_132.md` §6). Redução: decomposição da excursão em
+  1/2, tempos de passagem como subordinador estável-½, potencial V(a,b) = (a+b)^{-3/2}/(2√(2π));
+  E[F²] = J/(4π), J = ∫∫ min(A,B)(1−A−B)^{-3/2} ι(A/(A+B)), ι(x) = ½[asen√(2x) + (4x−1)√(2x(1−2x))].
+  Integral final elementar por partes: J = 13π/48 − 4/9. Scripts: `checks/simb_I.py`,
+  `checks/simb_F2.py`, `checks/simb_iota.py`, `checks/simb_F2_partes.py`, `checks/simb_K1.py`
+  (K1 = π/4 reproduz E[F]), `checks/reducao_F2.py`.
+- [CONJECTURA] Função geradora elíptica de ΣX² (`scripts/gf_X2_elliptic.jl`, n ≤ 200); recorrência
+  mínima de ordem 4, grau 6 (`scripts/minrec_X2.jl`).
+- Paper: Conjectura → Proposição com prova (EN e PT, 8 p.); resumo cita os dois momentos.

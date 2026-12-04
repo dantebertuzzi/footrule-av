@@ -50,7 +50,8 @@ explicamos por que isso não decorre dos teoremas de forma conhecidos. Para $132
 exata $\binom{n+1}2-D(\pi)=M(\phi(\pi))+\mathrm{rank}(\pi)$, em que $\phi$ é a bijeção de Elizalde com
 caminhos de Dyck e $M$ soma os mínimos do caminho em janelas centradas no seu ponto médio, e deduzimos
 que $(\binom{n+1}2-D)/n^{3/2}$ converge para $2\sqrt2\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr$, um
-funcional da excursão browniana $e$ que parece não ter sido estudado. Todas as identidades também foram
+funcional da excursão browniana $e$ que parece não ter sido estudado; seus dois primeiros momentos
+são $\sqrt\pi/(8\sqrt2)$ e $13/192-1/(9\pi)$. Todas as identidades também foram
 conferidas por cálculos exatos independentes até $n=300$.
 \end{abstract}
 
@@ -292,18 +293,37 @@ $\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=1{,}322$, assimetria $0{,}724$ e 
 acordo com os momentos exatos de $X$ até $n=200$ extrapolados ($1{,}318$; $0{,}717$; $3{,}40$); a lei
 não é a de Airy ($1{,}061$; $0{,}701$; $3{,}56$) nem a de $\int_0^1|B_t|dt$.
 
-\begin{conjecture}\label{conj:F2}
-$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$; equivalentemente,
-$\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$ e
-$\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1{,}31767\ldots$
-\end{conjecture}
-Evidência: $a_n=\sum_{\Av_n(132)}X^2$ satisfaz uma recorrência linear de ordem $5$ com coeficientes
-polinomiais de grau $4$ (encontrada por ajuste, válida para todo $n\le200$, polinômio característico
-$(\lambda-4)^3(\lambda+4)(7\lambda-244)$); estendendo-a exatamente até $n=20000$ e ajustando
-$a_n/(\Cat_nn^3)$ em $n$ par por uma expansão em $n^{-k/2}$ e $n^{-k/2}\log n$, obtém-se o limite com
-$39$ dígitos, e o PSLQ devolve o valor enunciado (resíduo $6\cdot10^{-40}$). A integrabilidade uniforme
-($\mathbb E(\max\Gamma_n)^4=O(n^2)$) identifica esse limite com $8\,\mathbb E\mathcal F^2$; só o valor
-da constante é conjectural.
+\begin{proposition}\label{prop:F2}
+$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$. Logo $\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$
+e $\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1{,}31767\ldots$
+\end{proposition}
+\begin{proof}
+Seja $h=e(1/2)$, com densidade $16h^2e^{-2h^2}/\sqrt{2\pi}$. Dado $h$, as duas metades de $e$, lidas a
+partir de $1/2$, são movimentos brownianos independentes começando em $h$ e condicionados a $T_0=1/2$, e
+$u\mapsto S_u=$ (tempo de primeira passagem pelo nível $h-u$) é um subordinador estável de índice
+$\frac12$, com densidades $f_u(r)=u(2\pi r^3)^{-1/2}e^{-u^2/2r}$. Como a densidade de $h$ é
+$2\sqrt{2\pi}f_h(1/2)^2$ e $\mathcal F=\int_0^h\min(S^L_u,S^R_u)\,du$, expandindo $\mathcal F^2$ e
+integrando os comprimentos dos três trechos $[0,u],[u,v],[v,h]$ (incrementos independentes) surge o
+potencial $V(a,b)=\int_0^\infty f_\ell(a)f_\ell(b)\,d\ell=(a+b)^{-3/2}/(2\sqrt{2\pi})$ e
+\[
+\mathbb E\mathcal F^2=\frac1{4\pi}\iint_{[0,\frac12]^2}\min(A,B)\,(1-A-B)^{-3/2}\,
+\iota\Bigl(\frac A{A+B}\Bigr)dA\,dB,
+\]
+em que, para $x\le\frac12$ (fatiando ao longo de $a+b=s$),
+\[\iota(x)=\int_0^x\!\!\int_0^{1-x}\frac{\min(a,b)\,da\,db}{(a+b)^{3/2}(1-a-b)^{3/2}}
+=\frac12\Bigl[\arcsin\sqrt{2x}+(4x-1)\sqrt{2x(1-2x)}\Bigr].\] Coordenadas polares $A=Rx$, $B=R(1-x)$ e $t=2x$ reduzem isso a
+$\frac1{8\pi}\int_0^1t\,\iota\,Q\,dt$ com $Q$ algébrico; depois de uma integração por partes contra o
+fator algébrico $(4t^2-2t-8)\sqrt{(1-t)/(2-t)}$, todas as integrais são elementares e dão
+$\frac1{4\pi}\bigl(\frac{13\pi}{48}-\frac49\bigr)$. (A mesma redução dá $\mathbb E\mathcal F=\sqrt\pi/(8\sqrt2)$.
+Todos os passos estão em scripts SymPy.) A assintótica de $\mathbb E[X^2]$ segue por integrabilidade
+uniforme ($\mathbb E(\max\Gamma_n)^4=O(n^2)$).
+\end{proof}
+Isso concorda com o valor extraído com $39$ dígitos dos valores exatos de $\sum_{\Av_n(132)}X^2$
+($n\le20000$, por uma recorrência de ordem $4$ encontrada por ajuste). Esses valores também coincidem,
+para todo $n\le200$, com a função geradora
+$\bigl[(1-16x^2)K-(1+16x^2)E+6x+24x^2-36x^3\bigr]/\bigl(6(1-4x)^{5/2}\bigr)$, com
+$K={}_2F_1(\frac12,\frac12;1;16x^2)$ e $E={}_2F_1(-\frac12,\frac12;1;16x^2)$; não provamos essa função
+geradora.
 
 
 \section{O padrão 123}
@@ -375,8 +395,8 @@ sequências A172060 (deslocada), A000184 e A153338 do OEIS; as outras três não
 
 \section{Problemas em aberto}
 \begin{enumerate}
-\item Uma prova da Conjectura~\ref{conj:F2}, e a lei de $\mathcal F$ (por exemplo, pela decomposição da
-excursão no instante $1/2$ em duas pontes de Bessel-3).
+\item A lei de $\mathcal F$ (densidade ou transformada de Laplace), e uma prova da função geradora
+elíptica de $\sum X^2$ enunciada depois da Proposição~\ref{prop:F2}.
 \item A distribuição de $D$ em $\Av_n(123)$ e seu limite; uma forma fechada para $\sum_nx^n\sum D$.
 \item Provas bijetivas dos Teoremas~\ref{thm:231} e \ref{thm:123}.
 \end{enumerate}

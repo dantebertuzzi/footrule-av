@@ -50,7 +50,8 @@ $n^{-1/4}$ correction, and we explain why this does not follow from known shape 
 we prove the exact identity $\binom{n+1}2-D(\pi)=M(\phi(\pi))+\mathrm{rank}(\pi)$, where $\phi$ is Elizalde's bijection onto Dyck paths and $M$ sums the
 minima of the associated Dyck path over windows centred at its midpoint, and deduce that
 $(\binom{n+1}2-D)/n^{3/2}$ converges to $2\sqrt2\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr$, a
-functional of the Brownian excursion $e$ that seems not to have been studied.
+functional of the Brownian excursion $e$ that seems not to have been studied; its first two
+moments are $\sqrt\pi/(8\sqrt2)$ and $13/192-1/(9\pi)$.
 All identities were also checked by independent exact computations up to $n=300$.
 \end{abstract}
 
@@ -287,18 +288,36 @@ Monte Carlo on $10^5$ uniform Dyck paths of semilength $16000$ gives $\mathbb E\
 to $n=200$ extrapolated ($1.318$, $0.717$, $3.40$); the law is neither Airy ($1.061$, $0.701$, $3.56$)
 nor that of $\int_0^1|B_t|dt$.
 
-\begin{conjecture}\label{conj:F2}
-$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$; equivalently
-$\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$ and
-$\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1.31767\ldots$
-\end{conjecture}
-Evidence: $a_n=\sum_{\Av_n(132)}X^2$ satisfies a linear recurrence of order $5$ with polynomial
-coefficients of degree $4$ (found by fitting, valid for all $n\le200$, characteristic polynomial
-$(\lambda-4)^3(\lambda+4)(7\lambda-244)$); extending it exactly to $n=20000$ and fitting
-$a_n/(\Cat_nn^3)$ on even $n$ by an expansion in $n^{-k/2}$ and $n^{-k/2}\log n$ gives the limit to
-$39$ digits, and PSLQ returns the stated value (residual $6\cdot10^{-40}$). Uniform integrability
-($\mathbb E(\max\Gamma_n)^4=O(n^2)$) identifies this limit with $8\,\mathbb E\mathcal F^2$, so only the
-evaluation of the constant is conjectural.
+\begin{proposition}\label{prop:F2}
+$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$. Hence $\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$
+and $\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1.31767\ldots$
+\end{proposition}
+\begin{proof}
+Let $h=e(1/2)$, with density $16h^2e^{-2h^2}/\sqrt{2\pi}$. Given $h$, the two halves of $e$ read
+outwards from $1/2$ are independent Brownian motions started at $h$ and conditioned on $T_0=1/2$, and
+$u\mapsto S_u=$ (first passage time to level $h-u$) is a stable-$\frac12$ subordinator with densities
+$f_u(r)=u(2\pi r^3)^{-1/2}e^{-u^2/2r}$. Since the density of $h$ is $2\sqrt{2\pi}f_h(1/2)^2$ and
+$\mathcal F=\int_0^h\min(S^L_u,S^R_u)\,du$, expanding $\mathcal F^2$ and integrating out the lengths
+of the three stretches $[0,u],[u,v],[v,h]$ (independent increments) yields the potential
+$V(a,b)=\int_0^\infty f_\ell(a)f_\ell(b)\,d\ell=(a+b)^{-3/2}/(2\sqrt{2\pi})$ and
+\[
+\mathbb E\mathcal F^2=\frac1{4\pi}\iint_{[0,\frac12]^2}\min(A,B)\,(1-A-B)^{-3/2}\,
+\iota\Bigl(\frac A{A+B}\Bigr)dA\,dB,
+\]
+where, for $x\le\frac12$ (slicing along $a+b=s$),
+\[\iota(x)=\int_0^x\!\!\int_0^{1-x}\frac{\min(a,b)\,da\,db}{(a+b)^{3/2}(1-a-b)^{3/2}}
+=\frac12\Bigl[\arcsin\sqrt{2x}+(4x-1)\sqrt{2x(1-2x)}\Bigr].\] Polar coordinates $A=Rx$, $B=R(1-x)$ and $t=2x$ reduce this to
+$\frac1{8\pi}\int_0^1t\,\iota\,Q\,dt$ with an algebraic $Q$; after one integration by parts against
+the algebraic factor $(4t^2-2t-8)\sqrt{(1-t)/(2-t)}$ all integrals are elementary and give
+$\frac1{4\pi}\bigl(\frac{13\pi}{48}-\frac49\bigr)$. (The same reduction gives $\mathbb E\mathcal F=\sqrt\pi/(8\sqrt2)$.
+All steps are scripted in SymPy.) The asymptotics of $\mathbb E[X^2]$ follow by uniform
+integrability ($\mathbb E(\max\Gamma_n)^4=O(n^2)$).
+\end{proof}
+This agrees with the value extracted to $39$ digits from the exact values of $\sum_{\Av_n(132)}X^2$
+($n\le20000$, via a recurrence of order $4$ found by fitting). These values also fit the generating
+function $\bigl[(1-16x^2)K-(1+16x^2)E+6x+24x^2-36x^3\bigr]/\bigl(6(1-4x)^{5/2}\bigr)$, with
+$K={}_2F_1(\frac12,\frac12;1;16x^2)$, $E={}_2F_1(-\frac12,\frac12;1;16x^2)$, for all $n\le200$; we have
+not proved this generating function.
 
 
 \section{The pattern 123}
@@ -368,8 +387,8 @@ $\sum S$, $123$ & 0&2&24&186&1192&6868&36976&189946\\\bottomrule
 
 \section{Open problems}
 \begin{enumerate}
-\item A proof of Conjecture~\ref{conj:F2}, and the law of $\mathcal F$ (e.g.\ via the decomposition
-of the excursion at time $1/2$ into two Bessel-3 bridges).
+\item The law of $\mathcal F$ (its density or Laplace transform), and a proof of the elliptic
+generating function for $\sum X^2$ stated after Proposition~\ref{prop:F2}.
 \item The distribution of $D$ in $\Av_n(123)$ and its limit; a closed form for $\sum_nx^n\sum D$.
 \item Bijective proofs of Theorems~\ref{thm:231} and \ref{thm:123}.
 \end{enumerate}
