@@ -132,11 +132,11 @@ For $d=0$ this is Elizalde's generating function for fixed points,
 $\mathrm{FP}(x)=(C-1)\,C(x(C-1))$ \cite[\S5.6.3]{ElizaldeThesis}.
 
 \begin{corollary}\label{cor:231}
-\[
-\sum_{n\ge1}x^n\!\!\sum_{\pi\in\Av_n(231)}\!\!D(\pi)=\frac{1-\sqrt{1-4x^2C^2}}{1-4x}
-=\frac{2x\,\mathrm{FP}(x)}{1-4x},\qquad
-\sum_{\pi\in\Av_n(231)}\!\!S(\pi)=n4^{n-1}-(2n-1)\binom{2n-2}{n-1}.
-\]
+\begin{align*}
+\sum_{n\ge1}x^n\!\!\sum_{\pi\in\Av_n(231)}\!\!D(\pi)&=\frac{1-\sqrt{1-4x^2C^2}}{1-4x}
+=\frac{2x\,\mathrm{FP}(x)}{1-4x},\\
+\sum_{\pi\in\Av_n(231)}\!\!S(\pi)&=n4^{n-1}-(2n-1)\binom{2n-2}{n-1}.
+\end{align*}
 The first series is algebraic of degree $4$: $G=(1-4x)F$ satisfies
 $G^4-4G^3+8(1-x)G^2-8(1-2x)G+16x^2=0$.
 Consequently $\mathbb E_{231}D=\sqrt{\pi}\,n^{3/2}\bigl(1-\tfrac{\sqrt2}{\Gamma(3/4)}n^{-1/4}+O(n^{-1/2})\bigr)$.
@@ -157,7 +157,8 @@ $\mathcal A=\int_0^1e(t)\,dt$ is the area of the standard Brownian excursion.
 \end{theorem}
 \begin{proof}
 By Lemma~\ref{lem:231}, $D=2\sum_v\mathrm{rd}(v)-2\sum_v\min(\mathrm{rd}(v),R(v))$. Let
-$F_R=\sum_nx^n\sum_T\sum_vR(v)=xC^2\theta C/(1-xC^2)=(1-s)^2/(2s^2(1+s))$; as
+\[F_R=\sum_nx^n\sum_T\sum_vR(v)=\frac{xC^2\,\theta C}{1-xC^2}=\frac{(1-s)^2}{2s^2(1+s)};\]
+as
 $\sum_v R=\sum_v\mathrm{rd}$, one finds $2F_R-F_D=\sqrt2\,s^{-3/2}+O(s^{-1})$, hence
 $\mathbb E\sum_v\min(\mathrm{rd},R)=\Theta(n^{5/4})$ and, the summands being non-negative,
 $n^{-3/2}\sum_v\min(\mathrm{rd},R)\to0$ in probability. Under the rotation correspondence between binary
@@ -236,10 +237,10 @@ $2x(vP-Q)/(v-1)-xPQ$, and $PQ/(1-xPQ)=(vP-Q)/(v-1)$ holds modulo $xvP^2=P-1$, $x
 At $d=0$ this recovers Elizalde's count of fixed points \cite[Prop.~5.2, 5.30]{ElizaldeThesis}.
 
 \begin{corollary}
-\[
-\sum_{\pi\in\Av_n(123)}\!\!S(\pi)=4^n+\binom{2n}n\frac{n^2-4n-3}3,\qquad
-\sum_{\pi\in\Av_n(123)}\!\!D(\pi)=2n(n-1)\Cat_{n-1}-2\!\!\sum_{b=0}^{\lfloor(n-1)/2\rfloor}\!\!(n-1-2b)\Cat_b\Cat_{n-1-b},
-\]
+\begin{align*}
+\sum_{\pi\in\Av_n(123)}\!\!S(\pi)&=4^n+\binom{2n}n\frac{n^2-4n-3}3,\\
+\sum_{\pi\in\Av_n(123)}\!\!D(\pi)&=2n(n-1)\Cat_{n-1}-2\!\!\sum_{b=0}^{\lfloor(n-1)/2\rfloor}\!\!(n-1-2b)\Cat_b\Cat_{n-1-b},
+\end{align*}
 and $\mathbb E_{123}D=\frac{n^2}2-\frac34n+O(\sqrt n)$.
 \end{corollary}
 \begin{proof}[Proof of the asymptotics]
