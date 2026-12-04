@@ -26,3 +26,9 @@ D sobre classes que evitam um padrão. **Teoremas 2, 3, 4 e os totais de ΣD seg
      padrões.
    - Archer–Geary–Laudone (arXiv:2412.11999): permutações rasas (depth mínimo) que evitam padrões.
    - Chelikavada–Panzo (arXiv:2311.04623): pontos fixos com viés.
+
+## Busca direcionada: lei de 132 e o funcional F (2026-12-03, `lit/search_F.sh`, 480 resultados)
+Nada sobre o footrule em Av(132) nem sobre F = ∫_0^{1/2} min_{|t−1/2|≤r} e(t) dr. O mais próximo:
+Janson (CPC 2017, arXiv:1401.5679), leis-limite de contagens de padrões em Av(132) como funcionais
+da excursão. Não cobre D (D não é função de padrões); citado no paper. Dukes–Reifegerste (2009):
+área do diagrama, outra estatística.

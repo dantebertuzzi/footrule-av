@@ -1,0 +1,14 @@
+1|Brownian excursion minimum over window around midpoint
+2|Brownian excursion local minimum symmetric interval
+3|integral of minimum of Brownian excursion
+4|Brownian excursion last passage before midpoint first passage after
+5|tunnels Dyck path distance from center limit
+6|tunnels Dyck paths asymptotic distribution
+7|132-avoiding permutations limit law
+8|132-avoiding permutations Brownian excursion
+9|312-avoiding permutations scaling limit statistic
+10|rank of a 132-avoiding permutation
+11|Dyck path height at middle sum of minima
+12|excursion meander decomposition at time one half functional
+13|total displacement random 132-avoiding permutation
+14|pattern-avoiding permutations distance from anti-diagonal fluctuations
