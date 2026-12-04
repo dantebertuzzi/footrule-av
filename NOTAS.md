@@ -90,3 +90,19 @@ permutações que evitam um padrão de tamanho 3", com 132 como caso conhecido r
    por argumento direto: Σ rd = (área de Dyck − n)/2 (identidade exata; totais conferidos até n = 60) +
    Kaigh. Asymptótica E_123[D] = n²/2 − 3n/4 + O(√n) com prova no texto.
    Pendente: URL do repositório (decisão do usuário) e revisão humana dos enunciados.
+
+## 2026-12-03 (tarde): busca sistemática e lei de 132
+
+- Busca sistemática: `lit/RELATORIO.md`. Teoremas 2–4 e ΣD seguem inéditos; ΣS é corolário de
+  Bóna/Homberger via expansão de S em padrões (reenquadrar no paper e citar).
+- **Lei-limite de 132, candidato [CONJECTURA, forte evidência numérica]:**
+  X = C(n+1,2) − D, X/n^{3/2} → 2√2·F, F = ∫_0^{e(1/2)} min(1/2 − g_y, d_y − 1/2) dy,
+  g_y/d_y = último/primeiro instante antes/depois de 1/2 em que a excursão atinge o nível y.
+  Origem: D = Σ_túneis |ponto médio − centro| (via Elizalde, Prop. 2.4 — a conferir exatamente),
+  layer-cake e correção nos túneis que cruzam o meio.
+  Simulação (`scripts/funcional132.jl`, 10^5 caminhos): E[F] = 0,1525 / 0,1544 / 0,1553 para
+  N = 1000 / 4000 / 16000 (erro ~ N^{-1/2}, extrapola ≈ 0,1562; alvo √π/(8√2) = 0,1567);
+  N = 16000: razão 1,322, assimetria 0,724, curtose 3,43 vs momentos exatos extrapolados
+  1,318 / 0,717 / 3,40.
+  Falta: (1) provar a identidade exata de D em túneis; (2) controlar o erro discreto → contínuo;
+  (3) calcular E[F] e E[F²] em forma fechada (teste decisivo: E[F²] vs 1,318·E[F]²).
