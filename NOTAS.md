@@ -106,3 +106,17 @@ permutações que evitam um padrão de tamanho 3", com 132 como caso conhecido r
   1,318 / 0,717 / 3,40.
   Falta: (1) provar a identidade exata de D em túneis; (2) controlar o erro discreto → contínuo;
   (3) calcular E[F] e E[F²] em forma fechada (teste decisivo: E[F²] vs 1,318·E[F]²).
+
+## 2026-12-03 (noite): lei de 132 PROVADA e paper revisado
+
+- **[PROVADO] Teorema (lei de 132):** X = C(n+1,2) − D satisfaz a identidade exata
+  X(π) = M(ϕ(π)) + rank(π), M(Γ) = Σ_{r=1}^{n} min_{|k−n|≤r−1} Γ(k) (prova em `docs/lei_132.md`;
+  conferida em todos os caminhos n ≤ 14 por `checks/check_rank132.jl`; D = soma sobre túneis
+  conferida em distribuição n ≤ 10 por `checks/check_tunnels132.jl`). Daí, por Kaigh e mapeamento
+  contínuo, X/n^{3/2} → 2√2·F, F = ∫_0^{1/2} min_{|t−1/2|≤r} e(t) dr; E[F] = √π/(8√2).
+- **[PROVADO] Lema:** S = 2(inv + #231 + #312 + #321) para toda permutação
+  (`checks/S_pattern_identity.py`). ΣS vira corolário de Bóna/Homberger; paper reenquadrado.
+- Paper (EN e PT, 7 p.): Lema S, trabalhos relacionados (HRS2, Li, KTZ, Berman–Tenner, AGL, CDT,
+  Bóna, Homberger), Teorema 132 com prova; problema aberto agora é a lei de F em forma fechada.
+- Pendente: busca específica sobre o funcional F (mínimo da excursão em janela simétrica) antes de
+  afirmar que é novo; revisão humana de STATEMENTS.md.

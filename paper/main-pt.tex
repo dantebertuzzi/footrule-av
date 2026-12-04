@@ -46,7 +46,11 @@ em que $C$ é a função geradora de Catalan. O footrule médio se comporta de m
 classe: é $n^2/2-\Theta(n^{3/2})$ em $132$, $n^2/2-\tfrac34 n+O(\sqrt n)$ em $123$ e
 $\sim\sqrt{\pi}\,n^{3/2}$ em $231$. Para $231$ provamos que $D/n^{3/2}$ converge para $2\sqrt2$ vezes
 a área da excursão browniana (distribuição de Airy), com uma correção $n^{-1/4}$ incomumente lenta, e
-explicamos por que isso não decorre dos teoremas de forma conhecidos. Todas as identidades também foram
+explicamos por que isso não decorre dos teoremas de forma conhecidos. Para $132$ provamos a identidade
+exata $\binom{n+1}2-D(\pi)=M(\phi(\pi))+\mathrm{rank}(\pi)$, em que $\phi$ é a bijeção de Elizalde com
+caminhos de Dyck e $M$ soma os mínimos do caminho em janelas centradas no seu ponto médio, e deduzimos
+que $(\binom{n+1}2-D)/n^{3/2}$ converge para $2\sqrt2\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr$, um
+funcional da excursão browniana $e$ que parece não ter sido estudado. Todas as identidades também foram
 conferidas por cálculos exatos independentes até $n=300$.
 \end{abstract}
 
@@ -68,6 +72,14 @@ problema continua registrado como aberto na coleção de problemas de Vatter, de
 Segundo, as três classes se comportam de modo diferente: $132$ e $123$ se concentram perto da
 antidiagonal ($D\approx n^2/2$, o máximo), enquanto $231$ fica perto da diagonal ($D\asymp n^{3/2}$).
 
+Os pontos fixos de permutações que evitam $123$ e $231$ têm limites de escala dados pela excursão
+browniana \cite{HRS2}, e pares de pontos fixos em $\Av(123)$ foram contados recentemente por distância
+\cite{Li}; estatísticas próximas são as deficiências duplas \cite{KTZ} e as permutações rasas
+(profundidade mínima) \cite{BermanTenner,AGL}. Nenhum desses trabalhos trata a distribuição do
+deslocamento para $d\neq0$ nem o footrule. Por outro lado, $S$ é combinação linear de contagens de
+padrões (Lema~\ref{lem:S}), de modo que os totais $\sum S$ também decorrem de totais conhecidos de
+ocorrências de padrões \cite{Bona2010,Bona2012,Homberger}.
+
 \paragraph{Resultados.}
 \begin{itemize}
 \item $132$: $h_n(d)=\sum_{r=|d|}^{n-1}\Cat_r\Cat_{n-1-r}$ (túneis deslocados de Elizalde,
@@ -76,7 +88,8 @@ Proposição~\ref{prop:132}); formas fechadas para $\sum D$ e $\sum S$.
 simples para $\sum D$.
 \item $231$: Teorema~\ref{thm:231} (novo para $d\neq0$); a função geradora algébrica de $\sum D$ é uma
 composição de séries de Catalan; $\sum S$ em forma fechada.
-\item Lei-limite de $D$ em $231$ (Teorema~\ref{thm:airy}); a lei-limite em $132$ fica em aberto.
+\item Leis-limite de $D$ em $231$ (Teorema~\ref{thm:airy}, Airy) e em $132$ (Teorema~\ref{thm:law132},
+um funcional novo da excursão, dado por mínimos em janelas).
 \end{itemize}
 A Tabela~\ref{tab:totals} traz os primeiros valores.
 
@@ -87,6 +100,23 @@ racional em $x$ e $s$ é uma função racional de $s$, e as identidades entre el
 exatamente. $\theta=x\,\frac{d}{dx}$. Para $\pi\in\Av_n(\sigma)$ uniforme, $\mathbb E_\sigma$ denota a
 esperança. $D$ e $S$ são invariantes por $\pi\mapsto\pi^{-1}$ e pelo reverso-complemento, logo
 $132\simeq213$ e $231\simeq312$; para $321$ vale $D=2\,\mathrm{inv}$ \cite{PetersenTenner}.
+
+\begin{lemma}\label{lem:S}
+Para toda permutação, $S(\pi)=2\bigl(\mathrm{inv}(\pi)+\#231(\pi)+\#312(\pi)+\#321(\pi)\bigr)$, em que
+$\#q$ conta as ocorrências do padrão $q$.
+\end{lemma}
+\begin{proof}
+$\pi(i)-i=\#\{j>i:\pi(j)<\pi(i)\}-\#\{j<i:\pi(j)>\pi(i)\}$; elevando ao quadrado e somando em $i$, $S$
+fica escrita como combinação linear de contagens de ocorrências de padrões de comprimento no máximo $3$,
+e o lado direito também. Uma tal combinação é determinada por seus valores em $S_1,S_2,S_3$ (o sistema é
+triangular pela relação de conter padrões), e os dois lados coincidem ali. (Conferimos também todas as
+$\pi\in S_n$, $n\le7$.)
+\end{proof}
+Logo $\sum_{\Av_n(\sigma)}S$ é determinado pelos totais de inversões e de ocorrências de padrões de
+comprimento três sobre $\Av_n(\sigma)$, calculados por B\'ona \cite{Bona2010,Bona2012} e Homberger
+\cite{Homberger}; compare com as expansões em padrões de \cite{BermanTenner,CDT}. Nossas fórmulas para
+$\sum S$ abaixo são, portanto, corolários de resultados conhecidos; nós as incluímos porque não estavam
+enunciadas e porque nossas provas passam por $h_n(d)$.
 
 \section{O padrão 231}
 
@@ -213,10 +243,52 @@ $\sum D=\sum_r r(r+1)\Cat_r\Cat_{n-1-r}$ e $\sum S=\sum_r\frac{r(r+1)(2r+1)}3\Ca
 as duas convoluções são racionais em $s$ e iguais às formas enunciadas (OEIS A172060, A000184).
 \end{proof}
 
-A variável centrada $X=\binom{n+1}2-D$ tem $\mathbb E X\sim\frac{\sqrt\pi}4n^{3/2}$, mas seus momentos
-padronizados (exatos até $n=200$, extrapolados) são $\mathbb E X^2/(\mathbb EX)^2\approx1{,}318$,
-assimetria $\approx0{,}717$ e curtose $\approx3{,}40$, que não coincidem nem com a lei de Airy nem com
-$\int_0^1|B_t|dt$. A identificação desse limite fica em aberto.
+\subsection{Lei-limite}
+Seja $X=\binom{n+1}2-D$. Pela bijeção $\phi$ de Elizalde com caminhos de Dyck \cite[\S2.2]{ElizaldeThesis},
+a cruz $(i,\pi(i))$ vira um túnel $[s,q]$ de $\Gamma=\phi(\pi)$ com $(s+q)/2-n=\pi(i)-i$, logo
+$D(\pi)=\sum_{\text{túneis}}|(s+q)/2-n|$.
+
+\begin{lemma}\label{lem:132exact}
+Para $\pi\in\Av_n(132)$ e $\Gamma=\phi(\pi)$,
+\[
+X(\pi)=M(\Gamma)+\tfrac{n-\Gamma(n)}2,\qquad M(\Gamma)=\sum_{r=1}^{n}\ \min_{|k-n|\le r-1}\Gamma(k),
+\]
+e $\tfrac{n-\Gamma(n)}2=\mathrm{rank}(\pi)$ \cite[Prop.~2.4]{ElizaldeThesis}.
+\end{lemma}
+\begin{proof}
+Para um túnel $[s,q]$, $|\frac{s+q}2-n|=\frac{|s-n|+|q-n|}2-[s<n<q]\min(n-s,q-n)$. Os túneis que contêm
+$n$ são um por nível $y<\Gamma(n)$, da última visita $g_y\le n$ à primeira visita $d_y\ge n$ ao nível
+$y$, e $\sum_y\min(n-g_y,d_y-n)=M(\Gamma)$, porque $n-g_y\ge r$ e $d_y-n\ge r$ valem juntos se e só se
+$\Gamma>y$ na janela $|k-n|\le r-1$. Os inícios de túneis são os instantes $k-1$ dos passos de subida
+$k$, e os fins são os instantes $k$ dos passos de descida $k$; como $|k-1-n|=|k-n|\pm1$ conforme
+$k\le n$ ou $k>n$, a primeira parte soma
+$\frac12\bigl(\sum_{k=1}^{2n}|k-n|+\Gamma(n)\bigr)=\frac{n^2+\Gamma(n)}2$.
+\end{proof}
+(Conferimos também a identidade em todos os caminhos de Dyck com $n\le14$, e que $D$ e a soma sobre
+túneis têm a mesma distribuição para $n\le10$.)
+
+\begin{theorem}\label{thm:law132}
+Para $\pi$ uniforme em $\Av_n(132)$,
+\[
+\frac{\binom{n+1}2-D(\pi)}{n^{3/2}}\ \longrightarrow\ 2\sqrt2\,\mathcal F,\qquad
+\mathcal F=\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr=\int_0^{e(1/2)}\min\bigl(\tfrac12-g_y,\,d_y-\tfrac12\bigr)dy
+\]
+em distribuição, em que $g_y$ e $d_y$ são a última e a primeira visitas de $e$ ao nível $y$ antes e
+depois de $1/2$. Além disso, $\mathbb E\mathcal F=\sqrt\pi/(8\sqrt2)$.
+\end{theorem}
+\begin{proof}
+$\phi(\pi)$ é um caminho de Dyck uniforme, logo $\Gamma_n(2nt)/\sqrt{2n}\to e(t)$ uniformemente, em
+distribuição \cite{Kaigh}. O funcional $\Phi(f)=\int_0^{1/2}\min_{|t-1/2|\le r}f(t)\,dr$ é
+$\tfrac12$-Lipschitz na norma do sup, e $M(\Gamma_n)=(2n)^{3/2}\Phi(\Gamma_n(2n\cdot)/\sqrt{2n})+O(n)$.
+Como $0\le\mathrm{rank}\le n/2$, o Lema~\ref{lem:132exact} e o teorema do mapeamento contínuo dão o
+limite. Como $X\le n\max\Gamma_n+n/2$ e $\mathbb E(\max\Gamma_n)^2=O(n)$, $X/n^{3/2}$ é uniformemente
+integrável, e a média decorre de $\mathbb EX\sim\frac{\sqrt\pi}4n^{3/2}$.
+\end{proof}
+
+Uma simulação de Monte Carlo com $10^5$ caminhos de Dyck uniformes de semicomprimento $16000$ dá
+$\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=1{,}322$, assimetria $0{,}724$ e curtose $3{,}43$, de
+acordo com os momentos exatos de $X$ até $n=200$ extrapolados ($1{,}318$; $0{,}717$; $3{,}40$); a lei
+não é a de Airy ($1{,}061$; $0{,}701$; $3{,}56$) nem a de $\int_0^1|B_t|dt$.
 
 \section{O padrão 123}
 Miner e Pak \cite[Lema 4.2]{MinerPak} dão $P_n(j,k)=\#\{\pi\in\Av_n(123):\pi(j)=k\}$ como
@@ -287,13 +359,13 @@ sequências A172060 (deslocada), A000184 e A153338 do OEIS; as outras três não
 
 \section{Problemas em aberto}
 \begin{enumerate}
-\item A lei-limite de $\binom{n+1}2-D$ em $\Av_n(132)$ (um funcional da excursão browniana que mistura
-área e posição dos túneis).
+\item A lei de $\mathcal F$ no Teorema~\ref{thm:law132}: segundo momento e densidade em forma fechada
+(por exemplo, pela decomposição da excursão no instante $1/2$ em dois meandros).
 \item A distribuição de $D$ em $\Av_n(123)$ e seu limite; uma forma fechada para $\sum_nx^n\sum D$.
 \item Provas bijetivas dos Teoremas~\ref{thm:231} e \ref{thm:123}.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{ElizaldeThesis} S.~Elizalde, \emph{Statistics on pattern-avoiding permutations}, tese de doutorado, MIT, 2004.
 \bibitem{DiaconisGraham} P.~Diaconis e R.~L.~Graham, Spearman's footrule as a measure of disarray,
 \emph{J. Roy. Statist. Soc. Ser. B} 39 (1977) 262--268.
@@ -308,5 +380,23 @@ part I: shapes and fluctuations, \emph{Random Structures Algorithms} 50 (2017) 3
 \bibitem{Vatter} V.~Vatter, An assortment of problems in permutation patterns: unimodality, equivalence,
 derangements, and sorting, \emph{Discrete Math. Theor. Comput. Sci.} 28:1 (2026), Permutation Patterns 2025, \#10.
 \bibitem{PetersenTenner} T.~K.~Petersen e B.~E.~Tenner, The depth of a permutation, \emph{J. Comb.} 6 (2015) 145--178.
+\bibitem{HRS2} C.~Hoffman, D.~Rizzolo e E.~Slivken, Pattern-avoiding permutations and Brownian excursion,
+part II: fixed points, \emph{Probab. Theory Related Fields} 169 (2017) 377--424.
+\bibitem{Li} A.~C.~Li, A two-corner decomposition for fixed points of 123-avoiding permutations, preprint
+(2026), doi:10.5281/zenodo.22369862.
+\bibitem{KTZ} T.~Krityakierne, T.~Thanatipanonda e D.~Zeilberger, The distribution of double deficiencies
+in pattern-avoiding permutations, arXiv:2609.10492 (2026).
+\bibitem{BermanTenner} Y.~Berman e B.~E.~Tenner, Pattern-functions, statistics, and shallow permutations,
+\emph{Electron. J. Combin.} 29(4) (2022), doi:10.37236/10858.
+\bibitem{AGL} K.~Archer, A.~Geary e R.~P.~Laudone, Pattern-avoiding shallow permutations,
+\emph{Electron. J. Combin.} 33(1) (2026), doi:10.37236/13826.
+\bibitem{CDT} I.~Cavey, H.~Dennin e B.~E.~Tenner, Pattern expansions of permutation statistics,
+arXiv:2601.03918 (2026).
+\bibitem{Bona2010} M.~B\'ona, The absence of a pattern and the occurrences of another,
+\emph{Discrete Math. Theor. Comput. Sci.} 12(2) (2010) 89--102.
+\bibitem{Bona2012} M.~B\'ona, Surprising symmetries in objects counted by Catalan numbers,
+\emph{Electron. J. Combin.} 19(1) (2012), doi:10.37236/2060.
+\bibitem{Homberger} C.~Homberger, Expected patterns in permutation classes, \emph{Electron. J. Combin.}
+19(3) (2012), doi:10.37236/2515.
 \end{thebibliography}
 \end{document}

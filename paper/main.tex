@@ -46,7 +46,11 @@ where $C$ is the Catalan generating function. The mean footrule behaves very dif
 $n^2/2-\Theta(n^{3/2})$ for $132$, $n^2/2-\tfrac34 n+O(\sqrt n)$ for $123$, and
 $\sim\sqrt{\pi}\,n^{3/2}$ for $231$. For $231$ we prove that $D/n^{3/2}$ converges to
 $2\sqrt2$ times the Brownian excursion area (Airy distribution), with an unusually slow
-$n^{-1/4}$ correction, and we explain why this does not follow from known shape theorems.
+$n^{-1/4}$ correction, and we explain why this does not follow from known shape theorems. For $132$
+we prove the exact identity $\binom{n+1}2-D(\pi)=M(\phi(\pi))+\mathrm{rank}(\pi)$, where $\phi$ is Elizalde's bijection onto Dyck paths and $M$ sums the
+minima of the associated Dyck path over windows centred at its midpoint, and deduce that
+$(\binom{n+1}2-D)/n^{3/2}$ converges to $2\sqrt2\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr$, a
+functional of the Brownian excursion $e$ that seems not to have been studied.
 All identities were also checked by independent exact computations up to $n=300$.
 \end{abstract}
 
@@ -69,6 +73,13 @@ problem collection \cite{Vatter}. Second, the three classes behave differently:
 $132$ and $123$ concentrate near the anti-diagonal ($D\approx n^2/2$, the maximum), while $231$
 stays near the diagonal ($D\asymp n^{3/2}$).
 
+Fixed points of $123$- and $231$-avoiding permutations have Brownian-excursion scaling limits
+\cite{HRS2}, and pairs of fixed points of $123$-avoiders were recently counted by distance
+\cite{Li}; related statistics are double deficiencies \cite{KTZ} and shallowness (minimal depth)
+\cite{BermanTenner,AGL}. None of these treats the displacement distribution for $d\neq0$ or the
+footrule. On the other hand, $S$ is a linear combination of pattern counts (Lemma~\ref{lem:S}), so
+the totals $\sum S$ also follow from known totals of pattern occurrences \cite{Bona2010,Bona2012,Homberger}.
+
 \paragraph{Results.}
 \begin{itemize}
 \item $132$: $h_n(d)=\sum_{r=|d|}^{n-1}\Cat_r\Cat_{n-1-r}$ (Elizalde's shifted tunnels,
@@ -77,7 +88,8 @@ Proposition~\ref{prop:132}); closed forms for $\sum D$, $\sum S$.
 formula for $\sum D$.
 \item $231$: Theorem~\ref{thm:231} (new for $d\neq0$); the algebraic generating function of
 $\sum D$ is a composition of Catalan series; $\sum S$ in closed form.
-\item Limit law for $D$ in $231$ (Theorem~\ref{thm:airy}); the limit law in $132$ is left open.
+\item Limit laws for $D$ in $231$ (Theorem~\ref{thm:airy}, Airy) and in $132$
+(Theorem~\ref{thm:law132}, a new window-minimum functional of the excursion).
 \end{itemize}
 Table~\ref{tab:totals} lists the first values.
 
@@ -88,6 +100,22 @@ rational in $x$, $s$ is a rational function of $s$, and identities between them 
 $\theta=x\,\frac{d}{dx}$. For $\pi\in\Av_n(\sigma)$ uniform, $\mathbb E_\sigma$ denotes expectation.
 $D$ and $S$ are invariant under $\pi\mapsto\pi^{-1}$ and under reverse-complement, so
 $132\simeq213$ and $231\simeq312$; for $321$ one has $D=2\,\mathrm{inv}$ \cite{PetersenTenner}.
+
+\begin{lemma}\label{lem:S}
+For every permutation, $S(\pi)=2\bigl(\mathrm{inv}(\pi)+\#231(\pi)+\#312(\pi)+\#321(\pi)\bigr)$, where
+$\#q$ counts occurrences of the pattern $q$.
+\end{lemma}
+\begin{proof}
+$\pi(i)-i=\#\{j>i:\pi(j)<\pi(i)\}-\#\{j<i:\pi(j)>\pi(i)\}$, so squaring and summing over $i$ writes $S$
+as a linear combination of occurrence counts of patterns of length at most $3$; so is the right-hand
+side. Such a combination is determined by its values on $S_1,S_2,S_3$ (the system is triangular for
+pattern containment), and the two sides agree there. (We also checked all $\pi\in S_n$, $n\le7$.)
+\end{proof}
+Hence $\sum_{\Av_n(\sigma)}S$ is determined by the totals of inversions and of occurrences of
+patterns of length three over $\Av_n(\sigma)$, computed by B\'ona \cite{Bona2010,Bona2012} and
+Homberger \cite{Homberger}; compare the pattern expansions of \cite{BermanTenner,CDT}. Our formulas
+for $\sum S$ below are therefore corollaries of known results; we include them because they were not
+stated and because our proofs go through $h_n(d)$.
 
 \section{The pattern 231}
 
@@ -211,10 +239,51 @@ $\sum D=\sum_r r(r+1)\Cat_r\Cat_{n-1-r}$ and $\sum S=\sum_r\frac{r(r+1)(2r+1)}3\
 both convolutions are rational in $s$ and equal the stated forms (OEIS A172060, A000184).
 \end{proof}
 
-The centred variable $X=\binom{n+1}2-D$ has $\mathbb E X\sim\frac{\sqrt\pi}4n^{3/2}$, but its
-standardised moments (exact up to $n=200$, extrapolated) are
-$\mathbb E X^2/(\mathbb EX)^2\approx1.318$, skewness $\approx0.717$, kurtosis $\approx3.40$, which
-match neither the Airy law nor $\int_0^1|B_t|dt$. Identifying this limit is left open.
+\subsection{Limit law}
+Let $X=\binom{n+1}2-D$. Under $\phi$ (Elizalde's bijection onto Dyck paths \cite[\S2.2]{ElizaldeThesis}),
+the cross $(i,\pi(i))$ becomes a tunnel $[s,q]$ of $\Gamma=\phi(\pi)$ with $(s+q)/2-n=\pi(i)-i$, so
+$D(\pi)=\sum_{\text{tunnels}}|(s+q)/2-n|$.
+
+\begin{lemma}\label{lem:132exact}
+For $\pi\in\Av_n(132)$ and $\Gamma=\phi(\pi)$,
+\[
+X(\pi)=M(\Gamma)+\tfrac{n-\Gamma(n)}2,\qquad M(\Gamma)=\sum_{r=1}^{n}\ \min_{|k-n|\le r-1}\Gamma(k),
+\]
+and $\tfrac{n-\Gamma(n)}2=\mathrm{rank}(\pi)$ \cite[Prop.~2.4]{ElizaldeThesis}.
+\end{lemma}
+\begin{proof}
+For a tunnel $[s,q]$, $|\frac{s+q}2-n|=\frac{|s-n|+|q-n|}2-[s<n<q]\min(n-s,q-n)$. Tunnels containing
+$n$ are one per level $y<\Gamma(n)$, from the last visit $g_y\le n$ to the first visit $d_y\ge n$ of
+level $y$, and $\sum_y\min(n-g_y,d_y-n)=M(\Gamma)$ because both $n-g_y\ge r$ and $d_y-n\ge r$ hold iff
+$\Gamma>y$ on the window $|k-n|\le r-1$. Tunnel starts are the times $k-1$ of up-steps $k$ and ends the
+times $k$ of down-steps $k$; as $|k-1-n|=|k-n|\pm1$ according as $k\le n$ or $k>n$, the first part
+sums to $\frac12\bigl(\sum_{k=1}^{2n}|k-n|+\Gamma(n)\bigr)=\frac{n^2+\Gamma(n)}2$.
+\end{proof}
+(We also checked the identity for all Dyck paths with $n\le14$, and that $D$ and the tunnel sum are
+equidistributed for $n\le10$.)
+
+\begin{theorem}\label{thm:law132}
+For $\pi$ uniform in $\Av_n(132)$,
+\[
+\frac{\binom{n+1}2-D(\pi)}{n^{3/2}}\ \longrightarrow\ 2\sqrt2\,\mathcal F,\qquad
+\mathcal F=\int_0^{1/2}\min_{|t-1/2|\le r}e(t)\,dr=\int_0^{e(1/2)}\min\bigl(\tfrac12-g_y,\,d_y-\tfrac12\bigr)dy
+\]
+in distribution, where $g_y,d_y$ are the last and first visits of $e$ to level $y$ before and after $1/2$.
+Moreover $\mathbb E\mathcal F=\sqrt\pi/(8\sqrt2)$.
+\end{theorem}
+\begin{proof}
+$\phi(\pi)$ is a uniform Dyck path, so $\Gamma_n(2nt)/\sqrt{2n}\to e(t)$ uniformly in distribution
+\cite{Kaigh}. The map $\Phi(f)=\int_0^{1/2}\min_{|t-1/2|\le r}f(t)\,dr$ is $\tfrac12$-Lipschitz for the
+sup norm, and $M(\Gamma_n)=(2n)^{3/2}\Phi(\Gamma_n(2n\cdot)/\sqrt{2n})+O(n)$. Since
+$0\le\mathrm{rank}\le n/2$, Lemma~\ref{lem:132exact} and the continuous mapping theorem give the
+limit. As $X\le n\max\Gamma_n+n/2$ and $\mathbb E(\max\Gamma_n)^2=O(n)$, $X/n^{3/2}$ is uniformly
+integrable, and the mean follows from $\mathbb EX\sim\frac{\sqrt\pi}4n^{3/2}$.
+\end{proof}
+
+Monte Carlo on $10^5$ uniform Dyck paths of semilength $16000$ gives $\mathbb E\mathcal F^2/(\mathbb E
+\mathcal F)^2=1.322$, skewness $0.724$, kurtosis $3.43$, in agreement with the exact moments of $X$ up
+to $n=200$ extrapolated ($1.318$, $0.717$, $3.40$); the law is neither Airy ($1.061$, $0.701$, $3.56$)
+nor that of $\int_0^1|B_t|dt$.
 
 \section{The pattern 123}
 Miner and Pak \cite[Lemma 4.2]{MinerPak} give $P_n(j,k)=\#\{\pi\in\Av_n(123):\pi(j)=k\}$ as
@@ -283,13 +352,13 @@ $\sum S$, $123$ & 0&2&24&186&1192&6868&36976&189946\\\bottomrule
 
 \section{Open problems}
 \begin{enumerate}
-\item The limit law of $\binom{n+1}2-D$ in $\Av_n(132)$ (a functional of the Brownian excursion
-mixing area and tunnel positions).
+\item The law of $\mathcal F$ in Theorem~\ref{thm:law132}: its second moment and density in closed
+form (e.g.\ via the decomposition of the excursion at time $1/2$ into two meanders).
 \item The distribution of $D$ in $\Av_n(123)$ and its limit; a closed form for $\sum_nx^n\sum D$.
 \item Bijective proofs of Theorems~\ref{thm:231} and \ref{thm:123}.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{ElizaldeThesis} S.~Elizalde, \emph{Statistics on pattern-avoiding permutations}, PhD thesis, MIT, 2004.
 \bibitem{DiaconisGraham} P.~Diaconis and R.~L.~Graham, Spearman's footrule as a measure of disarray,
 \emph{J. Roy. Statist. Soc. Ser. B} 39 (1977) 262--268.
@@ -304,5 +373,23 @@ part I: shapes and fluctuations, \emph{Random Structures Algorithms} 50 (2017) 3
 \bibitem{Vatter} V.~Vatter, An assortment of problems in permutation patterns: unimodality, equivalence,
 derangements, and sorting, \emph{Discrete Math. Theor. Comput. Sci.} 28:1 (2026), Permutation Patterns 2025, \#10.
 \bibitem{PetersenTenner} T.~K.~Petersen and B.~E.~Tenner, The depth of a permutation, \emph{J. Comb.} 6 (2015) 145--178.
+\bibitem{HRS2} C.~Hoffman, D.~Rizzolo and E.~Slivken, Pattern-avoiding permutations and Brownian excursion,
+part II: fixed points, \emph{Probab. Theory Related Fields} 169 (2017) 377--424.
+\bibitem{Li} A.~C.~Li, A two-corner decomposition for fixed points of 123-avoiding permutations, preprint
+(2026), doi:10.5281/zenodo.22369862.
+\bibitem{KTZ} T.~Krityakierne, T.~Thanatipanonda and D.~Zeilberger, The distribution of double deficiencies
+in pattern-avoiding permutations, arXiv:2609.10492 (2026).
+\bibitem{BermanTenner} Y.~Berman and B.~E.~Tenner, Pattern-functions, statistics, and shallow permutations,
+\emph{Electron. J. Combin.} 29(4) (2022), doi:10.37236/10858.
+\bibitem{AGL} K.~Archer, A.~Geary and R.~P.~Laudone, Pattern-avoiding shallow permutations,
+\emph{Electron. J. Combin.} 33(1) (2026), doi:10.37236/13826.
+\bibitem{CDT} I.~Cavey, H.~Dennin and B.~E.~Tenner, Pattern expansions of permutation statistics,
+arXiv:2601.03918 (2026).
+\bibitem{Bona2010} M.~B\'ona, The absence of a pattern and the occurrences of another,
+\emph{Discrete Math. Theor. Comput. Sci.} 12(2) (2010) 89--102.
+\bibitem{Bona2012} M.~B\'ona, Surprising symmetries in objects counted by Catalan numbers,
+\emph{Electron. J. Combin.} 19(1) (2012), doi:10.37236/2060.
+\bibitem{Homberger} C.~Homberger, Expected patterns in permutation classes, \emph{Electron. J. Combin.}
+19(3) (2012), doi:10.37236/2515.
 \end{thebibliography}
 \end{document}

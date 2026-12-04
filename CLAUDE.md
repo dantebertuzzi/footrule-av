@@ -18,7 +18,9 @@ Origem: candidato 1 de `../projetos/paper2/02-problemas-abertos/reports/Candidat
 | `src/MomentDP.jl`, `scripts/limit_moments.jl` | momentos de D até n = 200 → `out/moments_*.tsv` |
 | `checks/symbolic*.py` | provas simbólicas (sympy; venv no scratchpad — recriar com `pip install sympy`) |
 | `docs/` | provas (`prova_231.md`, `provas_132_123.md`, `lei_limite.md`) e PDFs/textos da literatura |
-| `paper/main.tex` | rascunho do paper |
+| `paper/main.tex`, `paper/main-pt.tex` | rascunho do paper (inglês e português) |
+| `docs/lei_132.md`, `checks/check_tunnels132.jl`, `checks/check_rank132.jl`, `scripts/funcional132.jl` | lei-limite de 132 |
+| `lit/` | busca sistemática de literatura (`RELATORIO.md`) |
 | `NOTAS.md` | estado, resultados e próximos passos |
 
 ## Regras (as mesmas de xi-sym / doubly-sorted)

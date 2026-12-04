@@ -1,0 +1,16 @@
+1|pattern avoiding permutations displacement
+2|pattern-avoiding permutations Spearman footrule
+3|pattern avoiding permutations total displacement
+4|pattern avoiding permutations depth
+5|123-avoiding permutations fixed points excedances
+6|231-avoiding permutations fixed points
+7|132-avoiding permutations distribution statistic
+8|restricted permutations Spearman
+9|Spearman footrule Catalan
+10|footrule restricted permutations
+11|permutation statistic sum |pi(i)-i| avoiding
+12|Brownian excursion area pattern avoiding permutation
+13|Airy distribution permutations avoiding
+14|position value matrix pattern avoiding permutations
+15|displacement of entries in random pattern-avoiding permutations
+16|sum of squared displacements permutations Catalan
