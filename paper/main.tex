@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Av}{\mathrm{Av}}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Displacement, Spearman's footrule and Spearman's $\rho$\\ in permutations avoiding a pattern of length three}
+\author{Dante Bertuzzi\\[2pt]
+  \small Independent researcher\\
+  \small ORCID: \href{https://orcid.org/0009-0007-5223-2814}{0009-0007-5223-2814}\\
+  \small \href{mailto:dantesbertuzzi@gmail.com}{\texttt{dantesbertuzzi@gmail.com}}}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a permutation $\pi\in S_n$ let $D(\pi)=\sum_i|\pi(i)-i|$ (Spearman's footrule, or total
+displacement) and $S(\pi)=\sum_i(\pi(i)-i)^2$ (the statistic behind Spearman's $\rho$). We study
+these statistics on the Catalan classes $\Av_n(\sigma)$, $\sigma\in\{132,231,123\}$ (the remaining
+patterns of length three reduce to these or to the known case $321$). The basic object is the
+\emph{displacement distribution} $h_n(d)=\#\{(\pi,i):\pi\in\Av_n(\sigma),\ \pi(i)-i=d\}$, whose
+value at $d=0$ counts fixed points. For $132$ it was found by Elizalde in the language of Dyck path
+tunnels. For $123$ we prove that $h_n(d)=2\Cat_{n-1}-[n+d\text{ odd}]\,\Cat_{a}\Cat_{b}$ with
+$a,b=(n-1\pm|d|)/2$, and for $231$ we give $h_n(d)$ as a single sum together with a bivariate
+generating function. As consequences we obtain closed forms for $\sum D$ and $\sum S$ in all three
+classes, among them
+$\sum_n x^n\sum_{\pi\in\Av_n(231)}D(\pi)=\bigl(1-\sqrt{1-4x^2C(x)^2}\bigr)/(1-4x)$,
+where $C$ is the Catalan generating function. The mean footrule behaves very differently across classes: it is
+$n^2/2-\Theta(n^{3/2})$ for $132$, $n^2/2-\tfrac34 n+O(\sqrt n)$ for $123$, and
+$\sim\sqrt{\pi}\,n^{3/2}$ for $231$. For $231$ we prove that $D/n^{3/2}$ converges to
+$2\sqrt2$ times the Brownian excursion area (Airy distribution), with an unusually slow
+$n^{-1/4}$ correction, and we explain why this does not follow from known shape theorems.
+All identities were also checked by independent exact computations up to $n=300$.
+\end{abstract}
+
+\section{Introduction}
+
+Spearman's footrule $D$ and Spearman's $\rho$ (through $S$) are classical measures of disarray of a
+permutation; on the full symmetric group the footrule has mean $(n^2-1)/3$ and is asymptotically
+normal \cite{DiaconisGraham}. Pattern-avoiding permutations are the natural ``structured''
+alternatives: a uniformly random element of $\Av_n(\sigma)$, $|\sigma|=3$, has a rigid limit shape
+\cite{MinerPak,HRS1}. It is therefore natural to ask how far such a permutation is from the identity
+as measured by $D$ and $S$.
+
+Two observations organise the answer. First, $D$ and $S$ are sums of a function of the
+displacement $\pi(i)-i$, so everything follows from the displacement distribution $h_n(d)$. Its value
+$h_n(0)$ is the total number of fixed points, a statistic studied in depth by
+Elizalde \cite{ElizaldeThesis}, who also noted that $123$ is the only pattern of length three for
+which he had ``not been able to find a satisfactory expression'' for the generating function of
+fixed points and excedances \cite{ElizaldeEJC}; this is still recorded as open in Vatter's 2026
+problem collection \cite{Vatter}. Second, the three classes behave differently:
+$132$ and $123$ concentrate near the anti-diagonal ($D\approx n^2/2$, the maximum), while $231$
+stays near the diagonal ($D\asymp n^{3/2}$).
+
+\paragraph{Results.}
+\begin{itemize}
+\item $132$: $h_n(d)=\sum_{r=|d|}^{n-1}\Cat_r\Cat_{n-1-r}$ (Elizalde's shifted tunnels,
+Proposition~\ref{prop:132}); closed forms for $\sum D$, $\sum S$.
+\item $123$: Theorem~\ref{thm:123} (new for $d\neq0$); closed form for $\sum S$ and a single-sum
+formula for $\sum D$.
+\item $231$: Theorem~\ref{thm:231} (new for $d\neq0$); the algebraic generating function of
+$\sum D$ is a composition of Catalan series; $\sum S$ in closed form.
+\item Limit law for $D$ in $231$ (Theorem~\ref{thm:airy}); the limit law in $132$ is left open.
+\end{itemize}
+Table~\ref{tab:totals} lists the first values.
+
+\section{Notation}
+$\Cat_n=\frac1{n+1}\binom{2n}{n}$, $C(x)=\sum_n\Cat_nx^n=(1-\sqrt{1-4x})/(2x)$, $xC^2=C-1$.
+We write $s=\sqrt{1-4x}$; then $x=(1-s^2)/4$ and $C=2/(1+s)$, so every series below that is
+rational in $x$, $s$ is a rational function of $s$, and identities between them are checked exactly.
+$\theta=x\,\frac{d}{dx}$. For $\pi\in\Av_n(\sigma)$ uniform, $\mathbb E_\sigma$ denotes expectation.
+$D$ and $S$ are invariant under $\pi\mapsto\pi^{-1}$ and under reverse-complement, so
+$132\simeq213$ and $231\simeq312$; for $321$ one has $D=2\,\mathrm{inv}$ \cite{PetersenTenner}.
+
+\section{The pattern 231}
+
+\subsection{Binary trees and displacement}
+Every $\pi\in\Av_n(231)$ factors uniquely as $\pi=\alpha\,n\,\beta$ with every entry of $\alpha$
+smaller than every entry of $\beta$; recursively this is a binary tree $T$ (root $n$, left subtree
+$\alpha$, right subtree $\beta$). For a node $v$ let $R(v)$ be the size of its right subtree and
+$\mathrm{rd}(v)$ the number of right steps on the path from the root to $v$.
+
+\begin{lemma}\label{lem:231}
+If $v$ is the node of entry $i$, then $\pi(i)-i=R(v)-\mathrm{rd}(v)$.
+\end{lemma}
+\begin{proof}
+The root sits at position $|\alpha|+1$ with value $n$, so its displacement is $|\beta|=R(\text{root})$.
+Entries of $\alpha$ keep their local positions and values; an entry of $\beta$ with local position $p$
+and value $q$ sits at position $|\alpha|+1+p$ with value $|\alpha|+q$, so its displacement drops by
+one. Induct.
+\end{proof}
+
+Marking a node $v$ and decomposing along the root-to-$v$ path (each path node carries a pendant
+subtree, counted by $C$; $v$ carries its two subtrees) gives, with $u$ marking the displacement,
+\begin{equation}\label{eq:H231}
+H_{231}(x,u)=\sum_{n}\sum_{\pi,i}x^nu^{\pi(i)-i}=\frac{x\,C(x)\,C(xu)}{1-xC(x)(1+u^{-1})}.
+\end{equation}
+
+\begin{theorem}\label{thm:231}
+Let $y=x^2C(x)^2$ and $C_{<d}$ the truncation of $C$ below degree $d$. The generating function
+$G_d(x)=\sum_n h_n(d)x^n$ of the displacement distribution in $\Av_n(231)$ is
+\[
+G_d=x^{|d|+1}C^{2|d|+2}\,C(y)\quad(d\le0),\qquad
+G_d=x^{1-d}C^{2-2d}\bigl(C(y)-C_{<d}(y)\bigr)\quad(d\ge0),
+\]
+and
+$h_n(d)=\sum_{j\ge\max(0,-d)}\Cat_{j+d}\,\frac{j+1}{n-j-d}\binom{2n-2j-2d}{n-2j-d-1}$.
+\end{theorem}
+\begin{proof}
+Since $1/(1-xC)=C$ and $xC/(1-xC)=xC^2$, \eqref{eq:H231} equals
+$xC^2C(xu)\sum_{j\ge0}(xC^2)^ju^{-j}$; extract $[u^d]$ and use $[x^m]C^k=\frac{k}{2m+k}\binom{2m+k}{m}$.
+\end{proof}
+
+For $d=0$ this is Elizalde's generating function for fixed points,
+$\mathrm{FP}(x)=(C-1)\,C(x(C-1))$ \cite[\S5.6.3]{ElizaldeThesis}.
+
+\begin{corollary}\label{cor:231}
+\[
+\sum_{n\ge1}x^n\!\!\sum_{\pi\in\Av_n(231)}\!\!D(\pi)=\frac{1-\sqrt{1-4x^2C^2}}{1-4x}
+=\frac{2x\,\mathrm{FP}(x)}{1-4x},\qquad
+\sum_{\pi\in\Av_n(231)}\!\!S(\pi)=n4^{n-1}-(2n-1)\binom{2n-2}{n-1}.
+\]
+The first series is algebraic of degree $4$: $G=(1-4x)F$ satisfies
+$G^4-4G^3+8(1-x)G^2-8(1-2x)G+16x^2=0$.
+Consequently $\mathbb E_{231}D=\sqrt{\pi}\,n^{3/2}\bigl(1-\tfrac{\sqrt2}{\Gamma(3/4)}n^{-1/4}+O(n^{-1/2})\bigr)$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:231}, $\sum_i(\pi(i)-i)=0$ and $|d|=d+2(-d)_+$, so $\sum D=2\sum_v(\mathrm{rd}-R)_+$.
+Summing the path decomposition over $r=\mathrm{rd}(v)$, $m=R(v)$ gives
+$x\sum_{r,m}\Cat_m f(m-r)x^{r+m}C^{2r+2}$ for $\sum_v f(\pi(i)-i)$; with $f(d)=2(-d)_+$ this is
+$2xC^2C(y)\,(C-1)/(2-C)^2$ and $(C-1)/(2-C)^2=x/(1-4x)$. Since $1-\sqrt{1-4y}=2yC(y)$ the two forms
+agree. For $S$ take $f(d)=d^2$. The asymptotic form follows from
+$F=s^{-2}-\sqrt2\,s^{-3/2}+O(s^{-1})$ and singularity analysis.
+\end{proof}
+
+\subsection{Limit law}
+\begin{theorem}\label{thm:airy}
+For $\pi$ uniform in $\Av_n(231)$, $D(\pi)/n^{3/2}\to2\sqrt2\,\mathcal A$ in distribution, where
+$\mathcal A=\int_0^1e(t)\,dt$ is the area of the standard Brownian excursion.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:231}, $D=2\sum_v\mathrm{rd}(v)-2\sum_v\min(\mathrm{rd}(v),R(v))$. Let
+$F_R=\sum_nx^n\sum_T\sum_vR(v)=xC^2\theta C/(1-xC^2)=(1-s)^2/(2s^2(1+s))$; as
+$\sum_v R=\sum_v\mathrm{rd}$, one finds $2F_R-F_D=\sqrt2\,s^{-3/2}+O(s^{-1})$, hence
+$\mathbb E\sum_v\min(\mathrm{rd},R)=\Theta(n^{5/4})$ and, the summands being non-negative,
+$n^{-3/2}\sum_v\min(\mathrm{rd},R)\to0$ in probability. Under the rotation correspondence between binary
+trees with $n$ nodes and plane trees with $n+1$ nodes (right child $\mapsto$ first child, left child
+$\mapsto$ next sibling), $\sum_v\mathrm{rd}(v)=\mathrm{PL}-n$, where $\mathrm{PL}$ is the total path length
+of a uniform plane tree with $n$ edges. Encoding that tree by its Dyck path $\Gamma_n$ of length $2n$,
+the depth of a non-root vertex is the height after its up-step, and matching up- and down-steps gives
+exactly $\sum_{t=0}^{2n}\Gamma_n(t)=2\,\mathrm{PL}-n$. Hence
+$\sum_v\mathrm{rd}(v)=\tfrac12\bigl(\sum_t\Gamma_n(t)-n\bigr)$ (we checked the identity of totals up to
+$n=60$ against $\sum_{|\Gamma|=2n}\mathrm{area}=4^n-\binom{2n+1}n$). Since
+$\Gamma_n(2nt)/\sqrt{2n}\to e(t)$ uniformly in distribution \cite{Kaigh}, see also \cite[\S1.1]{HRS1},
+$n^{-3/2}\sum_t\Gamma_n(t)\to2\sqrt2\,\mathcal A$, so $n^{-3/2}\sum_v\mathrm{rd}(v)\to\sqrt2\,\mathcal A$.
+Conclude with Slutsky's lemma. (The mean is consistent: $\mathbb E[2\sqrt2\mathcal A]=\sqrt\pi$, as in
+Corollary~\ref{cor:231}.)
+\end{proof}
+
+\begin{remark}
+Hoffman, Rizzolo and Slivken \cite{HRS1} show that, off a set of $n^{3/4+\varepsilon}$ indices,
+$(\pi(i)-i)/\sqrt{2n}$ tracks $-e(i/n)$. This only accounts for $\sum_{d<0}|d|\approx\sqrt2\,\mathcal A\,n^{3/2}$:
+the exceptional indices carry large positive displacements, and since $\sum_i(\pi(i)-i)=0$ they
+contribute the other half of $D$. The $n^{-1/4}$ correction in Corollary~\ref{cor:231} comes from the
+same term $\sum_v\min(\mathrm{rd},R)$ and makes the convergence slow; exact moments up to $n=200$
+give $\mathbb E[D^2]/\mathbb E[D]^2=1.0867$, extrapolating to $1.065$ (Airy: $10/(3\pi)=1.0610$).
+\end{remark}
+
+\section{The pattern 132}
+\begin{proposition}[Elizalde]\label{prop:132}
+In $\Av_n(132)$, $h_n(d)=\sum_{r=|d|}^{n-1}\Cat_r\Cat_{n-1-r}$, i.e.\ $h_n(d)$ is the number of
+$\pi\in\Av_n(132)$ in which $n$ occupies a position larger than $|d|$.
+\end{proposition}
+This is the expected number of ``shifted tunnels'' in \cite[\S2.2.2]{ElizaldeThesis},
+$\partial_xW_r|_{x=1}=zC(C-C_{<r})$, read through the correspondence between crosses of the
+permutation array and tunnels \cite[Prop.~2.4]{ElizaldeThesis}. We also have a direct proof: with
+$\pi=\alpha n\beta$ and $\alpha>\beta$, a node's displacement is
+$R(v)+\sum R(a)-\sum(L(a)+1)$ over ancestors $a$ having $v$ in their left (resp.\ right) subtree, which
+gives
+$H_{132}=xC\,C(xu)/\bigl(1-xC(xu)-\tfrac xuC(x/u)\bigr)$, and the identity
+$H_{132}=N(u)+N(u^{-1})-xC^2$ with $N(u)=xC\,(C-uC(xu))/(1-u)$ is checked by a Gr\"obner basis reduction
+modulo the quadratic relations satisfied by $C(x)$, $C(xu)$, $C(x/u)$.
+
+\begin{corollary}
+\[
+\sum_{\pi\in\Av_n(132)}\!\!D(\pi)=\frac{(2n-1)!}{(n-1)!^2}-4^{n-1},\qquad
+\sum_{\pi\in\Av_n(132)}\!\!S(\pi)=\frac n{12}\bigl((n+1)(n+2)\Cat_{n+1}-3\cdot4^n\bigr),
+\]
+so $\mathbb E_{132}D=\binom{n+1}2-4^{n-1}/\Cat_n=\frac{n^2}2-\frac{\sqrt\pi}4n^{3/2}+O(n)$.
+\end{corollary}
+\begin{proof}
+$\sum D=\sum_r r(r+1)\Cat_r\Cat_{n-1-r}$ and $\sum S=\sum_r\frac{r(r+1)(2r+1)}3\Cat_r\Cat_{n-1-r}$;
+both convolutions are rational in $s$ and equal the stated forms (OEIS A172060, A000184).
+\end{proof}
+
+The centred variable $X=\binom{n+1}2-D$ has $\mathbb E X\sim\frac{\sqrt\pi}4n^{3/2}$, but its
+standardised moments (exact up to $n=200$, extrapolated) are
+$\mathbb E X^2/(\mathbb EX)^2\approx1.318$, skewness $\approx0.717$, kurtosis $\approx3.40$, which
+match neither the Airy law nor $\int_0^1|B_t|dt$. Identifying this limit is left open.
+
+\section{The pattern 123}
+Miner and Pak \cite[Lemma 4.2]{MinerPak} give $P_n(j,k)=\#\{\pi\in\Av_n(123):\pi(j)=k\}$ as
+$b(n-k+1,j)\,b(n-j+1,k)$ for $j+k\le n+1$, with ballot numbers $b(n,k)=\frac{n-k+1}{n+k-1}\binom{n+k-1}{n}$.
+\begin{theorem}\label{thm:123}
+In $\Av_n(123)$, for $|d|\le n-1$,
+\[
+h_n(d)=\begin{cases}2\Cat_{n-1}, & n+d \text{ even},\\[2pt]
+2\Cat_{n-1}-\Cat_{(n-1+|d|)/2}\,\Cat_{(n-1-|d|)/2}, & n+d\text{ odd}.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For $j+k\le n+1$ put $a=n+1-j-k$; then $P_n(j,k)=b(j+a,j)\,b(k+a,k)$, the two ballot numbers sharing
+the same gap $a$. Since $\sum_ib(i+a,i)y^i=yC(y)^{a+1}$, the region $j+k\le n+1$ contributes
+$U=xPQ/(1-xPQ)$ to $\sum x^nv^{k-j}P_n(j,k)$, where $P=C(xv)$, $Q=C(x/v)$. Reverse-complement
+preserves $\Av(123)$ and $k-j$ and exchanges the two regions, fixing the anti-diagonal ($a=0$,
+contribution $xPQ$); so the bivariate series is $2U-xPQ$. The claimed $h_n(d)$ has series
+$2x(vP-Q)/(v-1)-xPQ$, and $PQ/(1-xPQ)=(vP-Q)/(v-1)$ holds modulo $xvP^2=P-1$, $xQ^2=v(Q-1)$.
+\end{proof}
+At $d=0$ this recovers Elizalde's count of fixed points \cite[Prop.~5.2, 5.30]{ElizaldeThesis}.
+
+\begin{corollary}
+\[
+\sum_{\pi\in\Av_n(123)}\!\!S(\pi)=4^n+\binom{2n}n\frac{n^2-4n-3}3,\qquad
+\sum_{\pi\in\Av_n(123)}\!\!D(\pi)=2n(n-1)\Cat_{n-1}-2\!\!\sum_{b=0}^{\lfloor(n-1)/2\rfloor}\!\!(n-1-2b)\Cat_b\Cat_{n-1-b},
+\]
+and $\mathbb E_{123}D=\frac{n^2}2-\frac34n+O(\sqrt n)$.
+\end{corollary}
+\begin{proof}[Proof of the asymptotics]
+$2n(n-1)\Cat_{n-1}/\Cat_n=n(n^2-1)/(2n-1)=\frac{n^2}2+\frac n4+O(1)$. In the sum, $\Cat_{n-1-b}/\Cat_n
+=4^{-b-1}(1+O(b/n))$ uniformly for $b\le(n-1)/2$, and $\Cat_b4^{-b}=O(b^{-3/2})$; hence
+$\sum_b(n-1-2b)\Cat_b\Cat_{n-1-b}/\Cat_n=\frac n4\sum_{b\ge0}\Cat_b4^{-b}+O(\sqrt n)=\frac n2+O(\sqrt n)$,
+using $C(1/4)=2$ and $\sum_{b\le n}b\,\Cat_b4^{-b}=O(\sqrt n)$. Numerically
+$(\frac{n^2}2-\mathbb E_{123}D)/n=0.645,\,0.677,\,0.689$ at $n=100,200,300$.
+\end{proof}
+The sequence $\sum D$ appears to be D-finite but not algebraic of low degree: it satisfies a
+recurrence of order $4$ and degree $4$ (found by fitting, valid for $n\le300$) whose characteristic
+polynomial is $8(\lambda-4)^2(\lambda+4)(553\lambda+71)$; the root $-4$ reflects the parity in
+Theorem~\ref{thm:123}.
+
+\section{Computational verification}
+Every identity was checked against exact counts produced by three independent methods: brute-force
+enumeration ($n\le14$), a dynamic programme on the $\alpha n\beta$ decomposition with a catalytic
+displacement variable ($132$, $231$; $n\le300$, including the full distribution of $D$ for $n\le25$
+and its first four moments for $n\le200$), and summation of the Miner--Pak matrix ($123$, $132$;
+$n\le300$). Symbolic steps (rational identities in $s$, Gr\"obner reductions with negative controls)
+are scripted with SymPy. In addition, the definitions of $D$, $S$, pattern avoidance and $h_n(d)$
+are formalised in Lean~4, and Theorems~\ref{thm:231} and \ref{thm:123}, Proposition~\ref{prop:132}
+and Table~\ref{tab:totals} are certified by the Lean kernel for all $d$ and $n\le6$ (no
+\texttt{native\_decide}). Code, data and Lean files:
+\url{https://github.com/dantebertuzzi/footrule-av}.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrrr}\toprule
+$n$ & 1&2&3&4&5&6&7&8\\\midrule
+$\sum D$, $132$ & 0&2&14&76&374&1748&7916&35096\\
+$\sum D$, $231$ & 0&2&12&60&276&1220&5264&22362\\
+$\sum D$, $123$ & 0&2&16&86&428&1996&9056&40078\\
+$\sum S$, $132$ & 0&2&22&164&1030&5868&31388&160648\\
+$\sum S$, $231$ & 0&2&18&116&650&3372&16660&79592\\
+$\sum S$, $123$ & 0&2&24&186&1192&6868&36976&189946\\\bottomrule
+\end{tabular}
+\caption{Totals of $D$ and $S$ over $\Av_n(\sigma)$. Rows $D$/$132$, $S$/$132$, $S$/$231$ are OEIS A172060
+(shifted), A000184, A153338; the other three were not in the OEIS on 2026-12-03.}\label{tab:totals}
+\end{table}
+
+\section{Open problems}
+\begin{enumerate}
+\item The limit law of $\binom{n+1}2-D$ in $\Av_n(132)$ (a functional of the Brownian excursion
+mixing area and tunnel positions).
+\item The distribution of $D$ in $\Av_n(123)$ and its limit; a closed form for $\sum_nx^n\sum D$.
+\item Bijective proofs of Theorems~\ref{thm:231} and \ref{thm:123}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{ElizaldeThesis} S.~Elizalde, \emph{Statistics on pattern-avoiding permutations}, PhD thesis, MIT, 2004.
+\bibitem{DiaconisGraham} P.~Diaconis and R.~L.~Graham, Spearman's footrule as a measure of disarray,
+\emph{J. Roy. Statist. Soc. Ser. B} 39 (1977) 262--268.
+\bibitem{ElizaldeEJC} S.~Elizalde, Multiple pattern avoidance with respect to fixed points and excedances,
+\emph{Electron. J. Combin.} 11(1) (2004) R51.
+\bibitem{MinerPak} S.~Miner and I.~Pak, The shape of random pattern-avoiding permutations,
+\emph{Adv. in Appl. Math.} (2014), doi:10.1016/j.aam.2013.12.004; arXiv:1303.7313.
+\bibitem{HRS1} C.~Hoffman, D.~Rizzolo and E.~Slivken, Pattern-avoiding permutations and Brownian excursion
+part I: shapes and fluctuations, \emph{Random Structures Algorithms} 50 (2017) 394--419.
+\bibitem{Kaigh} W.~D.~Kaigh, An invariance principle for random walk conditioned by a late return to zero,
+\emph{Ann. Probability} 4 (1976) 115--121.
+\bibitem{Vatter} V.~Vatter, An assortment of problems in permutation patterns: unimodality, equivalence,
+derangements, and sorting, \emph{Discrete Math. Theor. Comput. Sci.} 28:1 (2026), Permutation Patterns 2025, \#10.
+\bibitem{PetersenTenner} T.~K.~Petersen and B.~E.~Tenner, The depth of a permutation, \emph{J. Comb.} 6 (2015) 145--178.
+\end{thebibliography}
+\end{document}

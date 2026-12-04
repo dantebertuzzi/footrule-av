@@ -1,0 +1,8 @@
+name = "footruleav"
+version = "0.1.0"
+defaultTargets = ["FootruleAv"]
+
+# Sem Mathlib de propósito (como em doubly-sorted): tudo é sobre listas de Nat/Int.
+
+[[lean_lib]]
+name = "FootruleAv"
