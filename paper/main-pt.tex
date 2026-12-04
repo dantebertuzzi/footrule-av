@@ -292,6 +292,20 @@ $\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=1{,}322$, assimetria $0{,}724$ e 
 acordo com os momentos exatos de $X$ até $n=200$ extrapolados ($1{,}318$; $0{,}717$; $3{,}40$); a lei
 não é a de Airy ($1{,}061$; $0{,}701$; $3{,}56$) nem a de $\int_0^1|B_t|dt$.
 
+\begin{conjecture}\label{conj:F2}
+$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$; equivalentemente,
+$\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$ e
+$\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1{,}31767\ldots$
+\end{conjecture}
+Evidência: $a_n=\sum_{\Av_n(132)}X^2$ satisfaz uma recorrência linear de ordem $5$ com coeficientes
+polinomiais de grau $4$ (encontrada por ajuste, válida para todo $n\le200$, polinômio característico
+$(\lambda-4)^3(\lambda+4)(7\lambda-244)$); estendendo-a exatamente até $n=20000$ e ajustando
+$a_n/(\Cat_nn^3)$ em $n$ par por uma expansão em $n^{-k/2}$ e $n^{-k/2}\log n$, obtém-se o limite com
+$39$ dígitos, e o PSLQ devolve o valor enunciado (resíduo $6\cdot10^{-40}$). A integrabilidade uniforme
+($\mathbb E(\max\Gamma_n)^4=O(n^2)$) identifica esse limite com $8\,\mathbb E\mathcal F^2$; só o valor
+da constante é conjectural.
+
+
 \section{O padrão 123}
 Miner e Pak \cite[Lema 4.2]{MinerPak} dão $P_n(j,k)=\#\{\pi\in\Av_n(123):\pi(j)=k\}$ como
 $b(n-k+1,j)\,b(n-j+1,k)$ para $j+k\le n+1$, com os números de ballot
@@ -361,8 +375,8 @@ sequências A172060 (deslocada), A000184 e A153338 do OEIS; as outras três não
 
 \section{Problemas em aberto}
 \begin{enumerate}
-\item A lei de $\mathcal F$ no Teorema~\ref{thm:law132}: segundo momento e densidade em forma fechada
-(por exemplo, pela decomposição da excursão no instante $1/2$ em dois meandros).
+\item Uma prova da Conjectura~\ref{conj:F2}, e a lei de $\mathcal F$ (por exemplo, pela decomposição da
+excursão no instante $1/2$ em duas pontes de Bessel-3).
 \item A distribuição de $D$ em $\Av_n(123)$ e seu limite; uma forma fechada para $\sum_nx^n\sum D$.
 \item Provas bijetivas dos Teoremas~\ref{thm:231} e \ref{thm:123}.
 \end{enumerate}

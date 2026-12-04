@@ -120,3 +120,7 @@ permutações que evitam um padrão de tamanho 3", com 132 como caso conhecido r
   Bóna, Homberger), Teorema 132 com prova; problema aberto agora é a lei de F em forma fechada.
 - Pendente: busca específica sobre o funcional F (mínimo da excursão em janela simétrica) antes de
   afirmar que é novo; revisão humana de STATEMENTS.md.
+
+- **[CONJECTURA, 39 dígitos] E[F²] = 13/192 − 1/(9π)** (`docs/lei_132.md` §5): recorrência adivinhada
+  para ΣX² (ordem 5, grau 4; n ≤ 200), extensão até 20000, ajuste com logs, PSLQ (resíduo 6e−40).
+  No paper como Conjectura; problema aberto: prová-la (pontes de Bessel-3) e achar a lei de F.

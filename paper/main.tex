@@ -287,6 +287,20 @@ Monte Carlo on $10^5$ uniform Dyck paths of semilength $16000$ gives $\mathbb E\
 to $n=200$ extrapolated ($1.318$, $0.717$, $3.40$); the law is neither Airy ($1.061$, $0.701$, $3.56$)
 nor that of $\int_0^1|B_t|dt$.
 
+\begin{conjecture}\label{conj:F2}
+$\mathbb E\mathcal F^2=\dfrac{13}{192}-\dfrac1{9\pi}$; equivalently
+$\mathbb E[X^2]\sim\bigl(\tfrac{13}{24}-\tfrac{8}{9\pi}\bigr)n^3$ and
+$\mathbb E\mathcal F^2/(\mathbb E\mathcal F)^2=\tfrac{26}{3\pi}-\tfrac{128}{9\pi^2}=1.31767\ldots$
+\end{conjecture}
+Evidence: $a_n=\sum_{\Av_n(132)}X^2$ satisfies a linear recurrence of order $5$ with polynomial
+coefficients of degree $4$ (found by fitting, valid for all $n\le200$, characteristic polynomial
+$(\lambda-4)^3(\lambda+4)(7\lambda-244)$); extending it exactly to $n=20000$ and fitting
+$a_n/(\Cat_nn^3)$ on even $n$ by an expansion in $n^{-k/2}$ and $n^{-k/2}\log n$ gives the limit to
+$39$ digits, and PSLQ returns the stated value (residual $6\cdot10^{-40}$). Uniform integrability
+($\mathbb E(\max\Gamma_n)^4=O(n^2)$) identifies this limit with $8\,\mathbb E\mathcal F^2$, so only the
+evaluation of the constant is conjectural.
+
+
 \section{The pattern 123}
 Miner and Pak \cite[Lemma 4.2]{MinerPak} give $P_n(j,k)=\#\{\pi\in\Av_n(123):\pi(j)=k\}$ as
 $b(n-k+1,j)\,b(n-j+1,k)$ for $j+k\le n+1$, with ballot numbers $b(n,k)=\frac{n-k+1}{n+k-1}\binom{n+k-1}{n}$.
@@ -354,8 +368,8 @@ $\sum S$, $123$ & 0&2&24&186&1192&6868&36976&189946\\\bottomrule
 
 \section{Open problems}
 \begin{enumerate}
-\item The law of $\mathcal F$ in Theorem~\ref{thm:law132}: its second moment and density in closed
-form (e.g.\ via the decomposition of the excursion at time $1/2$ into two meanders).
+\item A proof of Conjecture~\ref{conj:F2}, and the law of $\mathcal F$ (e.g.\ via the decomposition
+of the excursion at time $1/2$ into two Bessel-3 bridges).
 \item The distribution of $D$ in $\Av_n(123)$ and its limit; a closed form for $\sum_nx^n\sum D$.
 \item Bijective proofs of Theorems~\ref{thm:231} and \ref{thm:123}.
 \end{enumerate}

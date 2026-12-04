@@ -18,3 +18,6 @@ paper/*.synctex.gz
 docs/*.pdf
 docs/*.txt
 docs/oeis/
+
+# Sequência estendida (115 MB): regenerar com julia scripts/rec_X2_132.jl 20000
+out/sumX2_132_long.txt
